@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AlgēAir — Algae-Based Air Purifiers</title>
+  <meta name="description" content="Why Algae-Based Air Purifiers Are the Future of Natural Air Cleaning" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <!-- AOS (scroll animations) -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <style>
+    :root{
+      --emerald-50:#ecfdf5; --emerald-100:#d1fae5; --emerald-600:#059669; --emerald-700:#047857;
+      --ink:#0f172a; --slate:#475569; --card-bg:rgba(255,255,255,.65); --glass:rgba(255,255,255,.6);
+    }
+    html,body{height:100%; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", sans-serif; color:var(--ink)}
+    body{background:linear-gradient(180deg,var(--emerald-50),#fff)}
+    .navbar-glass{backdrop-filter:saturate(150%) blur(8px); background:rgba(255,255,255,.7)!important}
+    .hero{position:relative; min-height:100vh; display:flex; align-items:center; overflow:hidden}
+    #bg3d{position:absolute; inset:0; z-index:0}
+    .hero-overlay{position:absolute; inset:0; background:radial-gradient(1200px 600px at 80% 10%,rgba(16,185,129,.25),transparent), radial-gradient(1200px 600px at 10% 90%,rgba(5,150,105,.25),transparent)}
+    .hero-content{position:relative; z-index:2}
+    .badge-soft{background:var(--emerald-100); color:var(--emerald-700); border-radius:999px; padding:.35rem .75rem; font-weight:600; font-size:.8rem}
+    .btn-emerald{--bs-btn-color:#fff; --bs-btn-bg:var(--emerald-700); --bs-btn-border-color:var(--emerald-700); --bs-btn-hover-bg:#066e5f; --bs-btn-hover-border-color:#066e5f; border-radius:1rem}
+    .btn-glass{background:var(--glass); border:1px solid rgba(4,120,87,.15); border-radius:1rem}
+    .card-glass{background:var(--card-bg); border:1px solid rgba(15,23,42,.06); border-radius:1.25rem; box-shadow:0 10px 30px rgba(4,120,87,.08)}
+    .icon-pill{display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:14px; background:var(--emerald-100); color:var(--emerald-700)}
+    .section{scroll-margin-top:90px; padding-top:4rem; padding-bottom:4rem}
+    .compare-table th, .compare-table td{vertical-align:middle}
+    .stat{font-size:2.25rem; font-weight:700; color:var(--emerald-700)}
+    .impact{background:linear-gradient(180deg, #fff, var(--emerald-50))}
+    .footer{background:#0b1220; color:#cbd5e1}
+    /* Reduce animations for users preferring less motion */
+    @media (prefers-reduced-motion: reduce){
+      .aos-animate, [data-aos]{transition:none!important}
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-glass border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="#home">
+        <span class="icon-pill"><i class="bi bi-leaf"></i></span> AlgēAir
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#future">Why Future</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how">How It Works</a></li>
+          <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#impact">Impact</a></li>
+          <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
+          <li class="nav-item"><a class="btn btn-emerald ms-lg-2" href="#contact">Get Updates</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="home" class="hero">
+    <canvas id="bg3d" aria-hidden="true"></canvas>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content py-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6" data-aos="fade-up">
+          <span class="badge-soft">Natural · Smart · Sustainable</span>
+          <h1 class="display-4 fw-bold mt-3">Breathe Naturally. <span class="text-success">Breathe Better.</span></h1>
+          <p class="lead text-secondary">Harness living micro‑algae to capture CO₂, reduce particulate matter, and release fresh oxygen — a closed‑loop purifier inspired by nature.</p>
+          <div class="d-flex gap-2 flex-wrap">
+            <a class="btn btn-emerald btn-lg" href="#products">Explore Products <i class="bi bi-arrow-right ms-1"></i></a>
+            <a class="btn btn-glass btn-lg" href="#how"><i class="bi bi-play-circle me-1"></i>How it works</a>
+          </div>
+          <div class="d-flex gap-4 mt-4 text-secondary">
+            <div><i class="bi bi-droplet-half me-1"></i> Low maintenance</div>
+            <div><i class="bi bi-recycle me-1"></i> Refillable algae</div>
+            <div><i class="bi bi-phone me-1"></i> Smart monitor</div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="zoom-in">
+          <div class="card card-glass p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="icon-pill"><i class="bi bi-wind"></i></span>
+              <h5 class="mb-0">Live CO₂ Removal (Simulated)</h5>
+            </div>
+            <div class="progress" role="progressbar" aria-label="CO2 removed" aria-valuemin="0" aria-valuemax="100">
+              <div id="co2Bar" class="progress-bar bg-success" style="width: 12%">12%</div>
+            </div>
+            <small class="text-secondary">Algae bioreactor efficiency visualization</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6" data-aos="fade-right">
+          <h2 class="fw-bold mb-3">What makes algae special?</h2>
+          <p class="text-secondary">Micro‑algae photosynthesize like plants: they <strong>absorb CO₂</strong>, bind certain pollutants, and <strong>release oxygen</strong>. In a compact, illuminated bioreactor, algae become an always‑on, natural air cleaning engine.</p>
+          <div class="row g-3 mt-2">
+            <div class="col-12 col-md-6">
+              <div class="card card-glass p-3 h-100">
+                <div class="d-flex align-items-center gap-2 mb-2"><span class="icon-pill"><i class="bi bi-sun"></i></span><strong>Photosynthesis</strong></div>
+                <p class="mb-0 text-secondary">CO₂ + light → O₂. Measurable gains in enclosed spaces.</p>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="card card-glass p-3 h-100">
+                <div class="d-flex align-items-center gap-2 mb-2"><span class="icon-pill"><i class="bi bi-shield-check"></i></span><strong>Safe & Renewable</strong></div>
+                <p class="mb-0 text-secondary">Closed loop cartridges, nutrient‑balanced, low energy LEDs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <img class="img-fluid rounded-4 shadow" alt="Algae bioreactor illustration" src="https://images.unsplash.com/photo-1555949963-aa79dcee981d?q=80&w=1200&auto=format&fit=crop"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Future -->
+  <section id="future" class="section">
+    <div class="container">
+      <div class="text-center mb-4" data-aos="fade-up">
+        <span class="badge-soft">Why future</span>
+        <h2 class="fw-bold mt-2">A purifier that <span class="text-success">gives back</span></h2>
+        <p class="text-secondary">Traditional purifiers trap particles. Algae‑based systems also <strong>create oxygen</strong> and help cycle CO₂.</p>
+      </div>
+      <div class="table-responsive card card-glass p-3" data-aos="zoom-in">
+        <table class="table compare-table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Feature</th><th>Traditional Filters</th><th>Algae‑Based</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Removes Dust/Pollutants</td><td>✔️</td><td>✔️</td></tr>
+            <tr><td>Produces Oxygen</td><td>❌</td><td>✔️</td></tr>
+            <tr><td>CO₂ Reduction</td><td>❌</td><td>✔️</td></tr>
+            <tr><td>Filter Waste</td><td>High</td><td>Low (refillable)</td></tr>
+            <tr><td>Operational Cost</td><td>Medium–High</td><td>Low</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how" class="section">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6 order-lg-2" data-aos="fade-left">
+          <div class="ratio ratio-16x9 card card-glass overflow-hidden">
+            <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient>
+              </defs>
+              <rect x="0" y="0" width="800" height="450" fill="#f0fdf4"/>
+              <circle cx="240" cy="230" r="110" fill="url(#g1)" fill-opacity="0.85"/>
+              <text x="180" y="235" fill="#fff" font-size="22" font-weight="700">Algae</text>
+              <g fill="#64748b" font-size="16">
+                <text x="50" y="130">Air In</text>
+                <text x="640" y="130">Fresh O₂ Out</text>
+              </g>
+              <g stroke="#10b981" stroke-width="4" fill="none">
+                <path d="M60 140 C 170 140, 170 220, 130 230"/>
+                <path d="M350 230 C 460 230, 560 180, 740 160"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-right">
+          <h2 class="fw-bold">How it works</h2>
+          <ol class="list-group list-group-numbered list-group-flush mt-3">
+            <li class="list-group-item bg-transparent">Air enters the chamber and passes through the illuminated algae bioreactor.</li>
+            <li class="list-group-item bg-transparent">Algae capture CO₂ and bind select pollutants while growing.</li>
+            <li class="list-group-item bg-transparent">Oxygen‑rich air is released back into the room.</li>
+            <li class="list-group-item bg-transparent">Cartridges are swapped and nutrients topped up periodically.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="section">
+    <div class="container">
+      <div class="text-center mb-4" data-aos="fade-up">
+        <span class="badge-soft">Pre‑launch lineup</span>
+        <h2 class="fw-bold mt-2">Meet the Purifiers</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="0">
+          <div class="card card-glass h-100 p-3">
+            <div class="d-flex align-items-center gap-2 mb-2"><span class="icon-pill"><i class="bi bi-house"></i></span><h5 class="mb-0">Home Purifier</h5></div>
+            <p class="text-secondary">Whisper‑quiet, shelf‑friendly for bedrooms & study rooms.</p>
+            <ul class="text-secondary small">
+              <li>20 m² coverage</li>
+              <li>Live CO₂/O₂ display</li>
+              <li>Refillable algae gel</li>
+            </ul>
+
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+          <div class="card card-glass h-100 p-3 border-success border-2">
+            <div class="d-flex align-items-center gap-2 mb-2"><span class="icon-pill"><i class="bi bi-buildings"></i></span><h5 class="mb-0">Office Tower</h5></div>
+            <p class="text-secondary">Modular columns for open offices and lounges.</p>
+            <ul class="text-secondary small">
+              <li>75 m² coverage</li>
+              <li>LoRa / Wi‑Fi cloud</li>
+              <li>Auto‑nutrient dosing</li>
+            </ul>
+            
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+          <div class="card card-glass h-100 p-3">
+            <div class="d-flex align-items-center gap-2 mb-2"><span class="icon-pill"><i class="bi bi-cpu"></i></span><h5 class="mb-0">Smart Pod</h5></div>
+            <p class="text-secondary">USB‑C desk companion with mobile app.</p>
+            <ul class="text-secondary small">
+              <li>Air quality LED</li>
+              <li>Compact bioreactor</li>
+              <li>Cartridge swap &lt; 10s</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact counters -->
+  <section id="impact" class="section impact">
+    <div class="container">
+      <div class="text-center mb-4" data-aos="fade-up">
+        <span class="badge-soft">Real‑world impact</span>
+        <h2 class="fw-bold mt-2">Each unit equals a mini green lung</h2>
+      </div>
+      <div class="row g-4 text-center">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+          <div class="card card-glass p-4 h-100">
+            <i class="bi bi-tree fs-1 text-success"></i>
+            <div id="statTrees" class="stat">0</div>
+            <div class="text-secondary">Trees worth of O₂ / year*</div>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card card-glass p-4 h-100">
+            <i class="bi bi-wind fs-1 text-success"></i>
+            <div id="statPM" class="stat">0</div>
+            <div class="text-secondary">% PM reduction (test room)</div>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card card-glass p-4 h-100">
+            <i class="bi bi-droplet fs-1 text-success"></i>
+            <div id="statLiters" class="stat">0</div>
+            <div class="text-secondary">L air processed / day</div>
+          </div>
+        </div>
+      </div>
+      <p class="text-center text-secondary small mt-3">*Equivalent oxygenation based on conservative lab estimates.</p>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section id="blog" class="section">
+    <div class="container">
+      <div class="text-center mb-4" data-aos="fade-up">
+        <span class="badge-soft">Insights</span>
+        <h2 class="fw-bold mt-2">Learn & Explore</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+          <div class="card card-glass h-100 p-3">
+            <h5>The Science Behind Algae Purifiers</h5>
+            <p class="text-secondary">Photosynthesis, CO₂ sequestration, and bio‑remediation explained in plain English.</p>
+            <a href="#" class="link-success">Read more</a>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card card-glass h-100 p-3">
+            <h5>Natural vs. HEPA: What’s Best?</h5>
+            <p class="text-secondary">Comparing filtration vs. bio‑conversion approaches for indoor environments.</p>
+            <a href="#" class="link-success">Read more</a>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card card-glass h-100 p-3">
+            <h5>Designing a Living Device</h5>
+            <p class="text-secondary">What it takes to keep algae healthy, safe, and effective in your home.</p>
+            <a href="#" class="link-success">Read more</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algae-Based Air Purifiers</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to right, #a8edea, #fed6e3);
+      overflow-x: hidden;
+    }
+    header {
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+      position: relative;
+    }
+    header h1 {
+      font-size: 3rem;
+      font-weight: bold;
+    }
+    header p {
+      font-size: 1.2rem;
+    }
+    .section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .section h2 {
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+    .card {
+      border-radius: 15px;
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .contact-btn {
+      background: #28a745;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 1.2rem;
+      transition: 0.3s;
+    }
+    .contact-btn:hover {
+      background: #218838;
+    }
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Algae-Based Air Purifiers</h1>
+    <p>The Future of Natural Air Cleaning 🌱</p>
+    <p><strong>By: Krishnapriya & Sujitha</strong></p>
+    <p><strong>School: Ramakrishna Mission Vidyalaya Matric High School, Salamedu</strong></p>
+  </header>
+
+  <!-- About Section -->
+  <section class="section bg-light">
+    <div class="container">
+      <h2>Why Algae?</h2>
+      <p>Algae are natural oxygen factories. By absorbing carbon dioxide and releasing oxygen, algae-based air purifiers help reduce air pollution and improve overall air quality in a sustainable way.</p>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="section">
+    <div class="container">
+      <h2>Benefits</h2>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="card p-3 shadow-sm">
+            <h5>Eco-Friendly</h5>
+            <p>Completely natural with no harmful emissions.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-3 shadow-sm">
+            <h5>Affordable</h5>
+            <p>Low maintenance compared to mechanical purifiers.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-3 shadow-sm">
+            <h5>Healthier Air</h5>
+            <p>Releases fresh oxygen while removing toxins.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section bg-light">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <p>Have questions? Reach us directly!</p>
+      <a href="tel:+918220799093" class="contact-btn">📞 Call Us</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center p-3 bg-dark text-light">
+    <p>Made with ❤️ by Krishnapriya & Sujitha</p>
+  </footer>
+
+  <!-- Three.js Background Animation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({alpha:true});
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    const geometry = new THREE.SphereGeometry(0.5, 32, 32);
+    const material = new THREE.MeshBasicMaterial({color: 0x00ff88, wireframe: true});
+    const spheres = [];
+
+    for(let i=0; i<25; i++) {
+      let sphere = new THREE.Mesh(geometry, material);
+      sphere.position.set((Math.random()-0.5)*10, (Math.random()-0.5)*10, (Math.random()-0.5)*10);
+      scene.add(sphere);
+      spheres.push(sphere);
+    }
+
+    camera.position.z = 5;
+    function animate() {
+      requestAnimationFrame(animate);
+      spheres.forEach(s => {
+        s.rotation.x += 0.01;
+        s.rotation.y += 0.01;
+      });
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
+
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6" data-aos="fade-right">
+          <h2 class="fw-bold">Join the pre‑launch list</h2>
+          <p class="text-secondary">Be the first to know about pilots, prototypes, and early‑bird offers.</p>
+          <ul class="list-unstyled text-secondary">
+            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>No spam. Cancel anytime.</li>
+            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Exclusive behind‑the‑scenes updates.</li>
+            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Beta tester opportunities.</li>
+          </ul>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <form class="card card-glass p-3" onsubmit="event.preventDefault(); alert('Thanks! We\'ll be in touch.'); this.reset();">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control" placeholder="Your name" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" placeholder="you@example.com" required />
+              </div>
+              <div class="col-12">
+                <label class="form-label">Message</label>
+                <textarea class="form-control" rows="3" placeholder="Tell us about your space"></textarea>
+              </div>
+              <div class="col-12">
+                <button class="btn btn-emerald btn-lg w-100" type="submit">Subscribe</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer py-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="icon-pill" style="background:#0f172a; color:#10b981"><i class="bi bi-leaf"></i></span>
+            <strong>AlgēAir</strong>
+          </div>
+          <div class="small">© <span id="year"></span> AlgēAir. Made with ♻️ for cleaner air.</div>
+        </div>
+        <div class="col-md-6 text-md-end small">
+          <a class="link-light text-decoration-none me-3" href="#about">About</a>
+          <a class="link-light text-decoration-none me-3" href="#products">Products</a>
+          <a class="link-light text-decoration-none" href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <!-- Three.js -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+
+  <script>
+    // ===== AOS init =====
+    AOS.init({ once: true, duration: 700, easing: 'ease-out' });
+
+    // ===== Smooth scroll for anchor links (Bootstrap doesn't add this by default) =====
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+
+    // ===== Hero simulated CO2 removal progress bar animation =====
+    (function(){
+      const bar = document.getElementById('co2Bar');
+      let p = 12, dir = 1;
+      setInterval(() => {
+        p += dir * (Math.random() * 2 + 0.6);
+        if(p > 96){ dir = -1; }
+        if(p < 8){ dir = 1; }
+        bar.style.width = p.toFixed(0) + '%';
+        bar.textContent = p.toFixed(0) + '%';
+      }, 1400);
+    })();
+
+    // ===== Impact counters when visible =====
+    function animateCounter(el, to, duration=1600){
+      const start = performance.now();
+      const from = 0;
+      function tick(now){
+        const t = Math.min(1, (now - start)/duration);
+        const val = Math.floor(from + (to - from) * (t*t*(3-2*t))); // smoothstep
+        el.textContent = val.toLocaleString();
+        if(t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(en => {
+        if(en.isIntersecting){
+          animateCounter(document.getElementById('statTrees'), 100);
+          animateCounter(document.getElementById('statPM'), 92);
+          animateCounter(document.getElementById('statLiters'), 850);
+          io.disconnect();
+        }
+      });
+    }, { threshold: .3 });
+    io.observe(document.getElementById('impact'));
+
+    // ===== Three.js algae scene =====
+    (function(){
+      const canvas = document.getElementById('bg3d');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(0xdff7e8, 12, 40);
+      const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0.6, 12);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      // lights
+      const key = new THREE.PointLight(0x6ee7b7, 1.2, 50); key.position.set(5, 5, 8); scene.add(key);
+      const fill = new THREE.PointLight(0x10b981, 0.8, 50); fill.position.set(-6, -4, -6); scene.add(fill);
+      const amb = new THREE.AmbientLight(0xffffff, 0.35); scene.add(amb);
+
+      // algae spheres
+      const group = new THREE.Group();
+      const sphereGeo = new THREE.SphereGeometry(0.5, 32, 32);
+      const algae = [];
+      for(let i=0;i<28;i++){
+        const mat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x064e3b, emissiveIntensity: 0.1, roughness: 0.4, metalness: 0.05, transparent:true, opacity: 0.9 });
+        const m = new THREE.Mesh(sphereGeo, mat);
+        m.position.set((Math.random()-0.5)*18, (Math.random()-0.5)*10, (Math.random()-0.5)*10);
+        m.scale.setScalar(0.6 + Math.random()*0.9);
+        m.userData = { phase: Math.random()*Math.PI*2, speed: 0.4+Math.random()*0.6 };
+        group.add(m); algae.push(m);
+      }
+      scene.add(group);
+
+      // micro bubbles (small spheres)
+      const bubbleGeo = new THREE.SphereGeometry(0.06, 12, 12);
+      for(let i=0;i<120;i++){
+        const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent:true, opacity: 0.35, roughness: 0.2, metalness: 0 });
+        const b = new THREE.Mesh(bubbleGeo, mat);
+        b.position.set((Math.random()-0.5)*20, -6 - Math.random()*6, (Math.random()-0.5)*12);
+        b.userData = { speed: 0.4 + Math.random()*0.9 };
+        scene.add(b);
+      }
+
+      // animate
+      let t = 0; const clock = new THREE.Clock();
+      function animate(){
+        const dt = clock.getDelta(); t += dt;
+        group.rotation.y += 0.02*dt;
+        algae.forEach((m, idx)=>{
+          const p = m.userData.phase + t * m.userData.speed;
+          m.position.y += Math.sin(p)*0.002 + Math.cos(p*0.7)*0.002;
+          m.position.x += Math.sin(p*0.5+idx)*0.0015;
+        });
+        scene.traverse(o=>{
+          if(o.geometry === bubbleGeo){
+            o.position.y += dt * o.userData.speed * 0.8;
+            if(o.position.y>6){ o.position.y = -6 - Math.random()*3; }
+          }
+        });
+        renderer.render(scene, camera);
+        if(!prefersReduced) requestAnimationFrame(animate);
+      }
+      animate();
+
+      // resize
+      function onResize(){
+        const w = window.innerWidth, h = window.innerHeight;
+        camera.aspect = w/h; camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+      window.addEventListener('resize', onResize);
+    })();
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
